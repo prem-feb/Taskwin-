@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🏆 TaskWin Pro – 25 टास्क्स, रुपये जीतो!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #12c2e9, #c471ed, #f64f59);
+      color: white;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) rotate(45deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 10px #00c853; }
+      50% { transform: scale(1.03); box-shadow: 0 0 20px #64dd17; }
+      100% { transform: scale(1); box-shadow: 0 0 10px #00c853; }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .tag {
+      background: #ffcc00;
+      color: #333;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      display: inline-block;
+      margin: 10px 0;
+    }
+
+    .task {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: 0.4s;
+      animation: slideUp 0.6s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .task::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: #00b0ff;
+      transition: 0.3s;
+    }
+
+    .task:hover::before {
+      width: 100%;
+      opacity: 0.2;
+    }
+
+    .task:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    .premium {
+      border: 2px solid #ffcc00;
+      position: relative;
+    }
+
+    .premium::before {
+      content: "PREMIUM";
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      background: #ffcc00;
+      color: #333;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 20px;
+      z-index: 3;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #ff5252;
+      font-size: 18px;
+    }
+
+    .btn {
+      background: linear-gradient(45deg, #00c853, #64dd17);
+      color: white;
+      border: none;
+      padding: 14px;
+      margin-top: 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+      font-size: 16px;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      animation: pulse 2s infinite;
+    }
+
+    .btn:hover {
+      background: linear-gradient(45deg, #00a040, #4caf50);
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,200,83,0.4);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin: 10px 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      background: rgba(0,0,0,0.4);
+      padding: 15px;
+      border-radius: 12px;
+      margin: 30px 0;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 30px;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .leaderboard {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .user {
+      padding: 8px;
+      background: rgba(255,255,255,0.1);
+      margin: 5px 0;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #00b0ff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin: 5px 0;
+      font-weight: 500;
+    }
+
+    .glow-text {
+      text-shadow: 0 0 5px #00c853, 0 0 10px #64dd17;
+      color: #fff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🏆 TaskWin Pro</h1>
+      <div class="tag">25 टास्क्स, रुपये जीतो!</div>
+      <p class="glow-text">कौशल और प्रयास पर आधारित। पूरी तरह कानूनी।</p>
+    </header>
+
+    <!-- 🔔 नोटिफिकेशन -->
+    <div style="background:yellow; color:black; padding:12px; border-radius:10px; font-weight:bold; font-size:15px; animation: float 3s infinite;">
+      🎉 नया यूजर? पहला टास्क फ्री! कॉल करें: <a href="tel:7291884382" style="color:#d32f2f;">7291884382</a>
+    </div>
+
+    <!-- 🏆 लीडरबोर्ड -->
+    <div class="leaderboard">
+      <h3>🔥 टॉप प्लेयर्स (इस हफ्ते)</h3>
+      <div class="user">1. Rahul K. – ₹450 जीते</div>
+      <div class="user">2. Priya S. – ₹380 जीते</div>
+      <div class="user">3. Vikas M. – ₹350 जीते</div>
+    </div>
+
+    <!-- 🔹 टास्क 1: टाइम टेस्ट -->
+    <div class="task">
+      <h2>⏱️ टाइम टेस्ट</h2>
+      <div class="badge">स्पीड बेस्ड</div>
+      <img src="https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Typing">
+      <p><strong>टास्क:</strong> 1 मिनट में 50 शब्द टाइप करो</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹10</span></p>
+      <p><strong>इनाम:</strong> ₹10 (UPI पर)</p>
+      <button class="btn" onclick="payNow('10')">टास्क शुरू करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 2: प्रीमियम क्विज़ -->
+    <div class="task premium">
+      <h2>🧠 प्रीमियम क्विज़</h2>
+      <div class="badge">ज्ञान बेस्ड</div>
+      <img src="https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Quiz">
+      <p><strong>टास्क:</strong> 10 सवाल, 8+ सही</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹25</span></p>
+      <p><strong>इनाम:</strong> ₹100 (UPI)</p>
+      <button class="btn" onclick="payNow('25')">जमा करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 3: फोटो कॉन्टेस्ट -->
+    <div class="task">
+      <h2>📸 फोटो कॉन्टेस्ट</h2>
+      <div class="badge">क्रिएटिव</div>
+      <img src="https://images.pexels.com/photos/38527/pexels-photo-38527.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Photo">
+      <p><strong>थीम:</strong> "मेरा शहर"</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹20</span></p>
+      <p><strong>इनाम:</strong> ₹150 (UPI)</p>
+      <button class="btn" onclick="submitTask('photo')">फोटो भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 4: वीडियो चैलेंज -->
+    <div class="task">
+      <h2>🎥 वीडियो चैलेंज</h2>
+      <div class="badge">मजेदार</div>
+      <img src="https://images.pexels.com/photos/853195/pexels-photo-853195.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Video">
+      <p><strong>टास्क:</strong> 30 सेकंड कॉमेडी वीडियो</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹15</span></p>
+      <p><strong>इनाम:</strong> ₹120 (UPI)</p>
+      <button class="btn" onclick="submitTask('video')">वीडियो भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 5: रेफरल चैलेंज -->
+    <div class="task premium">
+      <h2>🤝 रेफरल चैलेंज</h2>
+      <div class="badge">नेटवर्किंग</div>
+      <img src="https://images.pexels.com/photos/3184338/pexels-photo-3184338.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Refer">
+      <p><strong>टास्क:</strong> 10 दोस्तों को जॉइन करवाओ</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹50</span></p>
+      <p><strong>इनाम:</strong> ₹500 (UPI)</p>
+      <button class="btn" onclick="copyRefLink()">लिंक कॉपी करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 6: मिनी गेम चैलेंज -->
+    <div class="task">
+      <h2>🎮 मिनी गेम चैलेंज</h2>
+      <div class="badge">एंटरटेनमेंट</div>
+      <img src="https://images.pexels.com/photos/1626481/pexels-photo-1626481.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Game">
+      <p><strong>टास्क:</strong> 1 मिनट में 100 पॉइंट बनाओ</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹10</span></p>
+      <p><strong>इनाम:</strong> ₹20 (UPI)</p>
+      <button class="btn" onclick="payNow('10')">गेम खेलें</button>
+    </div>
+
+    <!-- 🔹 टास्क 7: लॉजिक पज़ल -->
+    <div class="task">
+      <h2>🧩 लॉजिक पज़ल</h2>
+      <div class="badge">दिमागी कसरत</div>
+      <img src="https://images.pexels.com/photos/159711/books-bookstore-book-159711.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Puzzle">
+      <p><strong>टास्क:</strong> 5 पज़ल सॉल्व करो</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹15</span></p>
+      <p><strong>इनाम:</strong> ₹30 (UPI)</p>
+      <button class="btn" onclick="payNow('15')">पज़ल शुरू करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 8: एजुकेशनल टेस्ट -->
+    <div class="task">
+      <h2>📚 एजुकेशनल टेस्ट</h2>
+      <div class="badge">पढ़ाई बेस्ड</div>
+      <img src="https://images.pexels.com/photos/1187471/pexels-photo-1187471.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Study">
+      <p><strong>टास्क:</strong> 20 सवाल, 15+ सही</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹10</span></p>
+      <p><strong>इनाम:</strong> ₹25 (UPI)</p>
+      <button class="btn" onclick="payNow('10')">टेस्ट शुरू करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 9: स्पीच चैलेंज -->
+    <div class="task">
+      <h2>🎤 स्पीच चैलेंज</h2>
+      <div class="badge">भाषण कौशल</div>
+      <img src="https://images.pexels.com/photos/1602077/pexels-photo-1602077.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Speech">
+      <p><strong>थीम:</strong> "मेरा सपना"</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹25</span></p>
+      <p><strong>इनाम:</strong> ₹60 (UPI)</p>
+      <button class="btn" onclick="submitTask('speech')">रिकॉर्डिंग भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 10: डेली विनर ड्रॉ -->
+    <div class="task premium">
+      <h2>🏆 डेली विनर ड्रॉ</h2>
+      <div class="badge">हर रोज नया</div>
+      <img src="https://images.pexels.com/photos/2822157/pexels-photo-2822157.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Daily">
+      <p><strong>टास्क:</strong> टॉप 3 परफॉर्मर्स जीतेंगे</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹20</span></p>
+      <p><strong>इनाम:</strong> ₹100 (UPI)</p>
+      <button class="btn" onclick="payNow('20')">आज के लिए जॉइन करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 11: डांस चैलेंज -->
+    <div class="task">
+      <h2>💃 डांस चैलेंज</h2>
+      <div class="badge">मजेदार</div>
+      <img src="https://images.pexels.com/photos/1179422/pexels-photo-1179422.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dance">
+      <p><strong>टास्क:</strong> 30 सेकंड का डांस वीडियो</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹20</span></p>
+      <p><strong>इनाम:</strong> ₹80 (UPI)</p>
+      <button class="btn" onclick="submitTask('dance')">वीडियो भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 12: सिंगिंग चैलेंज -->
+    <div class="task">
+      <h2>🎵 सिंगिंग चैलेंज</h2>
+      <div class="badge">क्रिएटिव</div>
+      <img src="https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Singing">
+      <p><strong>टास्क:</strong> 1 मिनट का गाना रिकॉर्ड करो</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹25</span></p>
+      <p><strong>इनाम:</strong> ₹70 (UPI)</p>
+      <button class="btn" onclick="submitTask('singing')">रिकॉर्डिंग भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 13: मेमे चैलेंज -->
+    <div class="task">
+      <h2>🤣 मेमे चैलेंज</h2>
+      <div class="badge">मजेदार</div>
+      <img src="https://images.pexels.com/photos/5728973/pexels-photo-5728973.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Meme">
+      <p><strong>टास्क:</strong> फनी मेमे बनाओ</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹10</span></p>
+      <p><strong>इनाम:</strong> ₹40 (UPI)</p>
+      <button class="btn" onclick="submitTask('meme')">मेमे भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 14: टेस्ट योर फ्रेंड -->
+    <div class="task premium">
+      <h2>🧠 टेस्ट योर फ्रेंड</h2>
+      <div class="badge">फन + स्किल</div>
+      <img src="https://images.pexels.com/photos/7097/people-coffee-tea-meeting.jpg?auto=compress&cs=tinysrgb&w=600" alt="Friends">
+      <p><strong>टास्क:</strong> दोस्त को 5 सवाल पूछो</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹15</span></p>
+      <p><strong>इनाम:</strong> ₹50 (UPI)</p>
+      <button class="btn" onclick="payNow('15')">शुरू करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 15: ड्रॉइंग चैलेंज -->
+    <div class="task">
+      <h2>🎨 ड्रॉइंग चैलेंज</h2>
+      <div class="badge">क्रिएटिव</div>
+      <img src="https://images.pexels.com/photos/3771088/pexels-photo-3771088.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Drawing">
+      <p><strong>थीम:</strong> "मेरा घर"</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹20</span></p>
+      <p><strong>इनाम:</strong> ₹90 (UPI)</p>
+      <button class="btn" onclick="submitTask('drawing')">ड्रॉइंग भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 16: टाइपिंग रेस -->
+    <div class="task">
+      <h2>⌨️ टाइपिंग रेस</h2>
+      <div class="badge">स्पीड</div>
+      <img src="https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Typing">
+      <p><strong>टास्क:</strong> 2 मिनट में 100 शब्द</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹10</span></p>
+      <p><strong>इनाम:</strong> ₹15 (UPI)</p>
+      <button class="btn" onclick="payNow('10')">शुरू करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 17: फन फैक्ट्स -->
+    <div class="task">
+      <h2>📚 फन फैक्ट्स चैलेंज</h2>
+      <div class="badge">ज्ञान</div>
+      <img src="https://images.pexels.com/photos/4426280/pexels-photo-4426280.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Facts">
+      <p><strong>टास्क:</strong> 5 फन फैक्ट्स लिखो</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹5</span></p>
+      <p><strong>इनाम:</strong> ₹20 (UPI)</p>
+      <button class="btn" onclick="submitTask('facts')">भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 18: राइटिंग चैलेंज -->
+    <div class="task">
+      <h2>✍️ राइटिंग चैलेंज</h2>
+      <div class="badge">क्रिएटिव</div>
+      <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Writing">
+      <p><strong>थीम:</strong> "मेरा प्रेरणा स्रोत"</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹15</span></p>
+      <p><strong>इनाम:</strong> ₹45 (UPI)</p>
+      <button class="btn" onclick="submitTask('writing')">लेख भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 19: टेस्ट योर मेमोरी -->
+    <div class="task">
+      <h2>🧠 मेमोरी टेस्ट</h2>
+      <div class="badge">स्किल</div>
+      <img src="https://images.pexels.com/photos/3747471/pexels-photo-3747471.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Memory">
+      <p><strong>टास्क:</strong> 10 नंबर याद करो</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹10</span></p>
+      <p><strong>इनाम:</strong> ₹25 (UPI)</p>
+      <button class="btn" onclick="payNow('10')">शुरू करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 20: ड्रॉ एंड विन -->
+    <div class="task premium">
+      <h2>🎨 ड्रॉ एंड विन</h2>
+      <div class="badge">क्रिएटिव</div>
+      <img src="https://images.pexels.com/photos/162568/creative-brainstorming-ideas-162568.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Draw">
+      <p><strong>थीम:</strong> "मेरा आइडल"</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹25</span></p>
+      <p><strong>इनाम:</strong> ₹100 (UPI)</p>
+      <button class="btn" onclick="submitTask('draw')">ड्रॉइंग भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 21: फोटो ऑफ द डे -->
+    <div class="task">
+      <h2>📸 फोटो ऑफ द डे</h2>
+      <div class="badge">क्रिएटिव</div>
+      <img src="https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Photo">
+      <p><strong>टास्क:</strong> आज की सबसे अच्छी फोटो</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹10</span></p>
+      <p><strong>इनाम:</strong> ₹30 (UPI)</p>
+      <button class="btn" onclick="submitTask('photoofday')">फोटो भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 22: टेल मी समथिंग -->
+    <div class="task">
+      <h2>🗣️ टेल मी समथिंग</h2>
+      <div class="badge">फन</div>
+      <img src="https://images.pexels.com/photos/1187471/pexels-photo-1187471.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Story">
+      <p><strong>टास्क:</strong> 1 मिनट की फनी कहानी</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹10</span></p>
+      <p><strong>इनाम:</strong> ₹20 (UPI)</p>
+      <button class="btn" onclick="submitTask('story')">कहानी भेजें</button>
+    </div>
+
+    <!-- 🔹 टास्क 23: टाइम चैलेंज -->
+    <div class="task">
+      <h2>⏱️ टाइम चैलेंज</h2>
+      <div class="badge">स्पीड</div>
+      <img src="https://images.pexels.com/photos/461198/digital-watch-time-clock.jpg?auto=compress&cs=tinysrgb&w=600" alt="Time">
+      <p><strong>टास्क:</strong> 30 सेकंड में 25 शब्द</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹5</span></p>
+      <p><strong>इनाम:</strong> ₹10 (UPI)</p>
+      <button class="btn" onclick="payNow('5')">शुरू करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 24: क्विज़ मास्टर -->
+    <div class="task premium">
+      <h2>🧠 क्विज़ मास्टर</h2>
+      <div class="badge">ज्ञान</div>
+      <img src="https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Quiz">
+      <p><strong>टास्क:</strong> 15 सवाल, 12+ सही</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹30</span></p>
+      <p><strong>इनाम:</strong> ₹120 (UPI)</p>
+      <button class="btn" onclick="payNow('30')">जमा करें</button>
+    </div>
+
+    <!-- 🔹 टास्क 25: टॉप परफॉर्मर -->
+    <div class="task">
+      <h2>🏆 टॉप परफॉर्मर</h2>
+      <div class="badge">स्किल</div>
+      <img src="https://images.pexels.com/photos/2822157/pexels-photo-2822157.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Top">
+      <p><strong>टास्क:</strong> सबसे ज्यादा टास्क पूरे करो</p>
+      <p><strong>एंट्री:</strong> <span class="price">₹50</span></p>
+      <p><strong>इनाम:</strong> ₹200 (UPI)</p>
+      <button class="btn" onclick="payNow('50')">जॉइन करें</button>
+    </div>
+
+    <!-- 🛡️ डिस्क्लेमर -->
+    <div class="disclaimer">
+      <strong>⚠️ नोट:</strong> यह एक कौशल आधारित प्लेटफॉर्म है। कोई जुआ या लॉटरी नहीं।<br>
+      इनाम UPI पर सीधे भेजा जाएगा।<br>
+      भारत के कुछ राज्यों में प्रतिबंध हो सकता है।
+    </div>
+
+    <footer>
+      <strong>UPI:</strong> premkumar4382@naviaxis<br>
+      <strong>WhatsApp:</strong> <a href="https://wa.me/917291884382" style="color:#4caf50;">7291884382</a><br>
+      &copy; 2025 TaskWin Pro. सभी अधिकार सुरक्षित।
+    </footer>
+  </div>
+
+  <script>
+    function payNow(amount) {
+      const msg = `भाई, मैं ₹${amount} की एंट्री फीस भेज रहा हूँ। टास्क शुरू कर दो।`;
+      const upiUrl = `upi://pay?pa=premkumar4382@naviaxis&pn=TaskWin%20Pro&am=${amount}&tn=${encodeURIComponent(msg)}&cu=INR`;
+      window.open(upiUrl, '_blank');
+      alert(`UPI पर ₹${amount} भेजें:\nprem
